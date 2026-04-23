@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "greek";
+  src: url("./fonts/Greek-Freak.ttf") format("truetype");
+  font-display: swap;
+}
+@theme {
+  --font-greek: "greek", sans-serif;
+}
+:root {
+  --scrollbar-width: 10px;
+  --scrollbar-height: 0px;
+  --scrollbar-border-radius: 15px;
+  --scrollbar-border-thickness: 0px;
+  --scrollbar-thumb-color: #9a0e0ef2;
+  --scrollbar-track-color: #290a0fcb;
+}
+html,
+body {
+  background-color: #1b1a1a;
+}
+
+@layer utilities {
+  .scrollbar-movie {
+    scrollbar-width: thin;
+    scrollbar-color: #9a0e0ef2 #000000;
+  }
+
+  .scrollbar-movie::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .scrollbar-movie::-webkit-scrollbar-thumb {
+    background-color: #9a0e0ef2;
+    border-radius: 4px;
+  }
+
+  .scrollbar-movie::-webkit-scrollbar-track {
+    background-color: #000000;
+  }
+}
+
+.carrusel-box {
+  --scrollbar-width: 0px;
+  --scrollbar-height: 4px;
+  --scrollbar-border-thickness: 0px;
+  --scrollbar-thumb-color: #9a0e0ef2;
+  --scrollbar-track-color: #000000;
+}
+
+.carrusel-box::-webkit-scrollbar {
+  width: var(--scrollbar-width, 20px);
+  height: var(--scrollbar-height, 20px);
+}
+
+.carrusel-box::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color, #3b82f6);
+  border: var(--scrollbar-border-thickness, 3px) solid
+    var(--scrollbar-border-color, rgb(255, 255, 255));
+  border-radius: var(--scrollbar-border-radius, 4px);
+}
+.carrusel-box::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-color, #a1a1aa);
+}
+
+.carrusel-box::-webkit-scrollbar-corner {
+  background: var(--scrollbar-corner-color, #ffffff);
+  border: var(--scrollbar-border-thickness, 3px) solid
+    var(--scrollbar-border-color, rgb(255, 255, 255));
+  border-radius: var(--scrollbar-border-radius, 4px);
+}
+.carrusel-box::-webkit-scrollbar-button:vertical:start:increment,
+#preview::-webkit-scrollbar-button:vertical:end:decrement,
+#preview::-webkit-scrollbar-button:horizontal:start:increment,
+#preview::-webkit-scrollbar-button:horizontal:end:decrement {
+  display: var(--show-double-buttons, none);
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
